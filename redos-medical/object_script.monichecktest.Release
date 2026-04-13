@@ -1,0 +1,17 @@
+release/datatable.o
+release/main.o
+release/mainwindow.o
+release/monicheckv.o
+release/mymessagebox.o
+release/myselectyear.o
+release/myssh.o
+release/myyearselect.o
+release/sftptest.o
+release/moc_datatable.o
+release/moc_mainwindow.o
+release/moc_monicheckv.o
+release/moc_mymessagebox.o
+release/moc_myselectyear.o
+release/moc_myssh.o
+release/moc_myyearselect.o
+release/moc_sftptest.o

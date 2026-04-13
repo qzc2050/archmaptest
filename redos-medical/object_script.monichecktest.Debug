@@ -1,0 +1,17 @@
+debug/datatable.o
+debug/main.o
+debug/mainwindow.o
+debug/monicheckv.o
+debug/mymessagebox.o
+debug/myselectyear.o
+debug/myssh.o
+debug/myyearselect.o
+debug/sftptest.o
+debug/moc_datatable.o
+debug/moc_mainwindow.o
+debug/moc_monicheckv.o
+debug/moc_mymessagebox.o
+debug/moc_myselectyear.o
+debug/moc_myssh.o
+debug/moc_myyearselect.o
+debug/moc_sftptest.o

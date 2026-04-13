@@ -19,7 +19,13 @@ qrc_*.cpp
 *.user
 *.user.*
 *.pro.user
+.svn/
 
 # Logs/temp
 *.log
 *.tmp
+
+# Nested project build artifacts
+build-qssh-*/
+debug/
+release/
