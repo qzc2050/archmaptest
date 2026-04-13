@@ -1,0 +1,25 @@
+# Build artifacts
+build-*/
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+*.so
+*.lib
+
+# Qt generated files
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+.qmake.stash
+
+# IDE files
+.vs/
+*.user
+*.user.*
+*.pro.user
+
+# Logs/temp
+*.log
+*.tmp
