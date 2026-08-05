@@ -79,7 +79,7 @@ void DataTable::downLoadFile()
 {
     if(m_state==1)
     {
-        const QSsh::SftpJobId uploadJob = m_channel->uploadFile(sourceuploadfilename,"srtmapupdate", QSsh::SftpOverwriteExisting);
+        const QSsh::SftpJobId uploadJob = m_channel->uploadFile(sourceuploadfilename, QStringLiteral("arcmapupdate"), QSsh::SftpOverwriteExisting);
         if (uploadJob == QSsh::SftpInvalidJob)
         {
 
@@ -245,7 +245,7 @@ void DataTable::connectToSshHost()
     params.timeout = 3;
 
     params.authenticationType = QSsh::SshConnectionParameters::AuthenticationTypePassword; //密码方式连接
-
+    params.options |= QSsh::SshIgnoreDefaultProxy; // 升级连设备时不走系统代理
 
     if(m_connection)
     {

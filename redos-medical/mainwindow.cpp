@@ -193,9 +193,16 @@ void readFile(const QString& filePath)
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    , m_autoReadInputTimer(new QTimer(this))
+    , m_bootReadDone(false)
+    , m_bootInputReadOk(false)
+    , m_silentSystemStatusRead(false)
 {
     ui->setupUi(this);
     isConnected = false;
+
+    m_autoReadInputTimer->setInterval(1000);
+    connect(m_autoReadInputTimer, &QTimer::timeout, this, &MainWindow::onAutoReadInputTimeout);
 
     modbusTcpClient  = new QModbusTcpClient(this);
 
@@ -562,7 +569,14 @@ void MainWindow::ReadholdingFinished()
 
                 ui->lineEdit_productname->setText(QString(aboutConfig.productname));
 
-                ui->lineEdit_hardver->setText(QString(aboutConfig.hardver));
+                QString hardverStr = QString(aboutConfig.hardver).trimmed();
+                while (hardverStr.length() < 8)
+                    hardverStr.append(QStringLiteral("00"));
+                hardverStr = hardverStr.left(8);
+                ui->lineEdit_hardver_kongzhi->setText(hardverStr.mid(0, 2));
+                ui->lineEdit_hardver_caiji->setText(hardverStr.mid(2, 2));
+                ui->lineEdit_hardver_rouxing->setText(hardverStr.mid(4, 2));
+                ui->lineEdit_hardver_gaoya->setText(hardverStr.mid(6, 2));
                 ui->lineEdit_softver->setText(QString(aboutConfig.softver));
 
             }
@@ -735,7 +749,15 @@ void MainWindow::ReadRequestFinished()
 
         if(startaddrss<1000)
         {
-            ui->textEdit->append("获取状态成功");
+            if (!m_silentSystemStatusRead)
+                ui->textEdit->append("获取状态成功");
+            m_silentSystemStatusRead = false;
+
+            if (!m_bootInputReadOk) {
+                m_bootInputReadOk = true;
+                m_bootReadDone = true;
+                updateAutoReadInputTimer();
+            }
             QByteArray byteArray;
 
             for (int i = 0; i < values.size(); ++i)
@@ -855,15 +877,22 @@ void MainWindow::ReadRequestFinished()
             }
 
 
-            if(status2.wifistatus==1)
+            {
+                ui->checkBox_coil3->blockSignals(true);
+                ui->checkBox_coil3->setChecked(status2.wifienable == 1);
+                ui->checkBox_coil3->blockSignals(false);
+            }
 
-            {
-                ui->checkBox_coil3->setChecked(true);
+            applyNetServicesUi(status2.netservices != 0);
+
+            if (status2.wifirssi == -127) {
+                if (ui->label_wifiqualitity)
+                    ui->label_wifiqualitity->setText(QStringLiteral("--"));
+            } else {
+                if (ui->label_wifiqualitity)
+                    ui->label_wifiqualitity->setText(QStringLiteral("%1 dBm").arg(status2.wifirssi));
             }
-            else
-            {
-                ui->checkBox_coil3->setChecked(false);
-            }
+
             //checkBox_coil1000
             ui->checkBox_coil1000->setChecked(false);
             
@@ -1230,6 +1259,7 @@ void MainWindow::on_pushButton_connect_clicked()
         {
             modbusTcpClient->disconnectDevice();
             isConnected = false;
+            resetBootReadState();
 
         }
         else
@@ -1253,6 +1283,7 @@ void MainWindow::on_pushButton_connect_clicked()
                     qDebug() << "success to connect to the Modbus device over TCP/IP"<<modbusTcpClient->state();
 
                     isConnected = true;
+                    resetBootReadState();
 
                     QTimer::singleShot(500, this, &MainWindow::on_pushButton_readinput_clicked);
 
@@ -1305,14 +1336,79 @@ void MainWindow::on_pushButton_connect_clicked()
 
 void MainWindow::on_pushButton_readinput_clicked()
 {
-    if(!isConnected)
-    {
-        return;
-    }
-    ReadInputRegisters(2,0,sizeof(PsystemStatus)/2);
-
+    readSystemStatus(true);
     QTimer::singleShot(100, this, &MainWindow::on_pushButton_readdlshd_clicked);
-    //ppmyselectyear->startAnimations(2023);
+}
+
+void MainWindow::readSystemStatus(bool writeLog)
+{
+    if (!isConnected)
+        return;
+
+    const int regCount = static_cast<int>(sizeof(PsystemStatus) / 2);
+    if (writeLog) {
+        qDebug() << "ReadInputRegisters PsystemStatus sizeof" << sizeof(PsystemStatus)
+                 << "regCount" << regCount;
+        ui->textEdit->append(QString("读系统状态: sizeof=%1, regs=%2")
+                                 .arg(sizeof(PsystemStatus)).arg(regCount));
+    } else {
+        m_silentSystemStatusRead = true;
+    }
+
+    ReadInputRegisters(2, 0, regCount);
+}
+
+void MainWindow::applyNetServicesUi(bool enabled)
+{
+    if (!ui->checkBox_coil1005)
+        return;
+    ui->checkBox_coil1005->blockSignals(true);
+    ui->checkBox_coil1005->setCheckState(enabled ? Qt::Checked : Qt::Unchecked);
+    ui->checkBox_coil1005->setText(
+        enabled ? tr("网络服务(telnet/ftp/http/ssh) [开]")
+                : tr("网络服务(telnet/ftp/http/ssh) [关]"));
+    ui->checkBox_coil1005->blockSignals(false);
+    ui->checkBox_coil1005->update();
+}
+
+void MainWindow::resetBootReadState()
+{
+    m_bootReadDone = false;
+    m_bootInputReadOk = false;
+    m_silentSystemStatusRead = false;
+    m_autoReadInputTimer->stop();
+}
+
+void MainWindow::updateAutoReadInputTimer()
+{
+    if (!ui->checkBox_autoreadinput)
+        return;
+
+    const bool shouldRun = isConnected
+            && m_bootReadDone
+            && ui->checkBox_autoreadinput->isChecked();
+
+    if (shouldRun) {
+        if (!m_autoReadInputTimer->isActive())
+            m_autoReadInputTimer->start();
+    } else {
+        m_autoReadInputTimer->stop();
+    }
+}
+
+void MainWindow::onAutoReadInputTimeout()
+{
+    if (!isConnected || !m_bootReadDone)
+        return;
+    if (!ui->checkBox_autoreadinput || !ui->checkBox_autoreadinput->isChecked())
+        return;
+
+    readSystemStatus(false);
+}
+
+void MainWindow::on_checkBox_autoreadinput_stateChanged(int /*arg1*/)
+{
+    updateAutoReadInputTimer();
 }
 
 void MainWindow::on_pushButton_datatable_clicked()
@@ -1334,7 +1430,7 @@ void MainWindow::on_pushButton_datatable_clicked()
         // ...
         QFileInfo fileInfo(filePath);
 
-        if (fileInfo.fileName().contains("srtmapupdate"))
+        if (fileInfo.fileName().contains(QStringLiteral("arcmapupdate"), Qt::CaseInsensitive))
         {
             // 处理选择的文件路径
             // ...
@@ -1342,7 +1438,7 @@ void MainWindow::on_pushButton_datatable_clicked()
         else
         {
             //
-            QMessageBox::information(this, "文件错误", "请选择文件名是 srtmapupdate 的文件。");
+            QMessageBox::information(this, "文件错误", "请选择文件名包含 arcmapupdate 的固件。");
 
             //QMessageBox::information(this, "请选择文件名是 srtmapupdate 的文件。");
 
@@ -1928,6 +2024,16 @@ void MainWindow::on_checkBox_coil3_clicked(bool checked)
     QMessageBox::information(this, "wifi", "设置wifi，重启生效");
 }
 
+void MainWindow::on_checkBox_coil1005_clicked(bool checked)
+{
+    if(!isConnected)
+        return;
+
+    WriteSingleCoil(2, 1005, checked ? 1 : 0);
+    QMessageBox::information(this, tr("网络服务"),
+                             tr("已下发网络服务开关，请手动点「重启」后生效。"));
+}
+
 
 
 void MainWindow::on_pushButton_setzero_clicked()
@@ -1967,11 +2073,14 @@ void MainWindow::on_pushButton_setser_2_clicked()
 
     QVector<quint16> registerData;
 
-    QString ss = ui->lineEdit_hardver->text();
-    if(ss.length()>20)
-    {
-        return;
-    }
+    auto part = [](QLineEdit *edit) {
+        return edit->text().trimmed().rightJustified(2, QLatin1Char('0'));
+    };
+
+    const QString ss = part(ui->lineEdit_hardver_kongzhi)
+            + part(ui->lineEdit_hardver_caiji)
+            + part(ui->lineEdit_hardver_rouxing)
+            + part(ui->lineEdit_hardver_gaoya);
     QByteArray ssb = ss.toUtf8();
     int byteCount = ssb.size();
 

@@ -47,6 +47,11 @@ typedef struct systemstatus
     int   eth0      ;  //有线状态
     int   oldprotol ; //旧协议模式
     int   HVTEST    ; //高压测试
+    // 与固件 arcmap / srtmap15 协议对齐（HVTEST 之后固定顺序）
+    int   netservices; //网络管理服务 telnet/ftp/http/ssh，1=启用 0=禁用
+    int   wifienable;  // [wlan0] enable，WiFi 开关配置（线圈1004），1=启用 0=禁用
+    qint16 wifirssi;   // WiFi RSSI(dBm)；未关联/无效=-127
+    // ArcMap-II 扩展：8 路电离室状态
     int   chip4;        //chip4 状态
     int   chip5;        //chip5 状态
     int   chip6;        //chip6 状态
@@ -96,6 +101,7 @@ extern CONFIG_TYPE_SETING GSeting;
 #include <QPushButton>
 #include <QWidget>
 #include <QGridLayout>
+#include <QTimer>
 class CustomChartView : public QChartView {
 public:
     CustomChartView(QChart *chart, QWidget *parent = nullptr) : QChartView(chart, parent) {
@@ -309,6 +315,8 @@ private slots:
 
     void on_checkBox_coil3_clicked(bool checked);
 
+    void on_checkBox_coil1005_clicked(bool checked);
+
 
     void on_pushButton_setzero_clicked();
 
@@ -334,7 +342,20 @@ private slots:
 
     void on_pushButton_dlshd_clicked();
 
+    void on_checkBox_autoreadinput_stateChanged(int arg1);
+
 private:
+    void applyNetServicesUi(bool enabled);
+    void readSystemStatus(bool writeLog);
+    void updateAutoReadInputTimer();
+    void onAutoReadInputTimeout();
+    void resetBootReadState();
+
+    QTimer *m_autoReadInputTimer;
+    bool m_bootReadDone;
+    bool m_bootInputReadOk;
+    bool m_silentSystemStatusRead;
+
     Ui::MainWindow *ui;
 };
 #endif // MAINWINDOW_H

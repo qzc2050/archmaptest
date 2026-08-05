@@ -6,19 +6,22 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>830</width>
-    <height>622</height>
+    <width>816</width>
+    <height>670</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
+  </property>
+  <property name="animated">
+   <bool>true</bool>
   </property>
   <widget class="QWidget" name="centralwidget">
    <widget class="QPushButton" name="pushButton_readinput">
     <property name="geometry">
      <rect>
       <x>590</x>
-      <y>510</y>
+      <y>560</y>
       <width>171</width>
       <height>51</height>
      </rect>
@@ -43,14 +46,14 @@
    <widget class="QPushButton" name="pushButton_datatable">
     <property name="geometry">
      <rect>
-      <x>340</x>
-      <y>510</y>
+      <x>320</x>
+      <y>560</y>
       <width>75</width>
       <height>51</height>
      </rect>
     </property>
     <property name="toolTip">
-     <string>srtmapgengxin.bin</string>
+     <string>arcmapupdate</string>
     </property>
     <property name="text">
      <string>程序更新</string>
@@ -86,7 +89,7 @@
     <property name="geometry">
      <rect>
       <x>590</x>
-      <y>70</y>
+      <y>110</y>
       <width>171</width>
       <height>421</height>
      </rect>
@@ -193,8 +196,8 @@
      <rect>
       <x>200</x>
       <y>140</y>
-      <width>341</width>
-      <height>321</height>
+      <width>381</width>
+      <height>401</height>
      </rect>
     </property>
     <layout class="QGridLayout" name="gridLayout_2">
@@ -256,20 +259,286 @@
        </property>
       </widget>
      </item>
-     <item row="5" column="2">
-      <widget class="QPushButton" name="pushButton_setser_2">
-       <property name="text">
-        <string>设置</string>
+     <item row="5" column="1">
+      <widget class="QWidget" name="widget_hardver" native="true">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
        </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>54</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_hardver">
+        <property name="spacing">
+         <number>2</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_hardver_row1">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="label_hardver_kongzhi">
+            <property name="minimumSize">
+             <size>
+              <width>48</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>控制板</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="lineEdit_hardver_kongzhi">
+            <property name="minimumSize">
+             <size>
+              <width>50</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>50</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maxLength">
+             <number>2</number>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_hardver_caiji">
+            <property name="minimumSize">
+             <size>
+              <width>48</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>采集板</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="lineEdit_hardver_caiji">
+            <property name="minimumSize">
+             <size>
+              <width>50</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>50</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maxLength">
+             <number>2</number>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_hardver_row2">
+          <property name="spacing">
+           <number>6</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="label_hardver_rouxing">
+            <property name="minimumSize">
+             <size>
+              <width>48</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>柔性板</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="lineEdit_hardver_rouxing">
+            <property name="minimumSize">
+             <size>
+              <width>50</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>50</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maxLength">
+             <number>2</number>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_hardver_gaoya">
+            <property name="minimumSize">
+             <size>
+              <width>48</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>高压板</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="lineEdit_hardver_gaoya">
+            <property name="minimumSize">
+             <size>
+              <width>50</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>50</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maxLength">
+             <number>2</number>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
       </widget>
      </item>
-     <item row="5" column="1">
-      <widget class="QLineEdit" name="lineEdit_hardver"/>
+     <item row="5" column="2">
+      <widget class="QWidget" name="widget_hardver_btn" native="true">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>54</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_hardver_btn">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <spacer name="verticalSpacer_hardver_btn">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>26</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_setser_2">
+          <property name="text">
+           <string>设置</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
      </item>
      <item row="3" column="2">
       <widget class="QPushButton" name="pushButton_setwifipassword">
        <property name="toolTip">
-        <string>把要更新的bin文件改成srtmapgengxin.bin</string>
+        <string>把要更新的固件文件命名为 arcmapupdate</string>
        </property>
        <property name="text">
         <string>设置</string>
@@ -343,7 +612,7 @@
     <property name="geometry">
      <rect>
       <x>200</x>
-      <y>510</y>
+      <y>560</y>
       <width>91</width>
       <height>51</height>
      </rect>
@@ -363,6 +632,19 @@
     </property>
     <property name="text">
      <string>高压测试模式</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBox_coil1005">
+    <property name="geometry">
+     <rect>
+      <x>200</x>
+      <y>70</y>
+      <width>321</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>网络服务(telnet/ftp/http/ssh)</string>
     </property>
    </widget>
    <widget class="QCheckBox" name="checkBox_coil3">
@@ -392,7 +674,7 @@
     <property name="geometry">
      <rect>
       <x>400</x>
-      <y>90</y>
+      <y>100</y>
       <width>51</width>
       <height>31</height>
      </rect>
@@ -402,7 +684,7 @@
     <property name="geometry">
      <rect>
       <x>250</x>
-      <y>90</y>
+      <y>100</y>
       <width>51</width>
       <height>31</height>
      </rect>
@@ -412,7 +694,7 @@
     <property name="geometry">
      <rect>
       <x>470</x>
-      <y>90</y>
+      <y>100</y>
       <width>61</width>
       <height>31</height>
      </rect>
@@ -425,7 +707,7 @@
     <property name="geometry">
      <rect>
       <x>200</x>
-      <y>90</y>
+      <y>100</y>
       <width>31</width>
       <height>31</height>
      </rect>
@@ -438,7 +720,7 @@
     <property name="geometry">
      <rect>
       <x>360</x>
-      <y>90</y>
+      <y>100</y>
       <width>31</width>
       <height>31</height>
      </rect>
@@ -450,17 +732,62 @@
    <widget class="QPushButton" name="pushButton_uploadDetector">
     <property name="geometry">
      <rect>
-      <x>460</x>
-      <y>510</y>
+      <x>440</x>
+      <y>560</y>
       <width>101</width>
       <height>51</height>
      </rect>
     </property>
     <property name="toolTip">
-     <string>srtmapgengxin.bin</string>
+     <string>Detector.csv</string>
     </property>
     <property name="text">
      <string>电离室坐标上传</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_13">
+    <property name="geometry">
+     <rect>
+      <x>593</x>
+      <y>71</y>
+      <width>61</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>wifi信号</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_wifiqualitity">
+    <property name="geometry">
+     <rect>
+      <x>670</x>
+      <y>70</y>
+      <width>111</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>0</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBox_autoreadinput">
+    <property name="geometry">
+     <rect>
+      <x>600</x>
+      <y>540</y>
+      <width>71</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>自动读</string>
+    </property>
+    <property name="checked">
+     <bool>true</bool>
     </property>
    </widget>
   </widget>
@@ -469,7 +796,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>830</width>
+     <width>816</width>
      <height>23</height>
     </rect>
    </property>
